@@ -5,23 +5,32 @@ header {
     width: 100%; 
     z-index: 1000;
 
-    border-bottom: 3px solid transparent; 
-    transition: border-bottom 0.3s ease, box-shadow 0.3s ease; 
+    border-bottom: 2px solid transparent; 
+    transition: border-bottom 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease; 
 
     &.scrolled {
-        border-bottom: 3px solid $highlight;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); 
+        border-bottom: 2px solid $highlight;
+        box-shadow: $shadow-md; 
     }
 }
 
 .header-container {
-    padding: 1.5rem 2rem;
+    padding: 1.25rem 2.5rem;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    background-color: $color-primary;
+    background-color: rgba(30, 41, 59, 0.97);
+    backdrop-filter: blur(8px);
     align-items: center;
     position: relative;
+
+    h1 {
+        a {
+            color: white;
+            letter-spacing: -0.5px;
+            font-size: 1.5rem;
+        }
+    }
 }
 
 #menu-toggle {
@@ -51,18 +60,34 @@ header {
     display: flex;
     flex-direction: row;
     list-style: none;
-    gap: 2rem;
+    gap: 2.25rem;
 
     a {
-        text-decoration: underline;
-        text-decoration-color: transparent;
-        transition: text-decoration-color 0.3s ease, color 0.3s ease;
-        color: white;
-        font-weight: 500;
+        text-decoration: none;
+        position: relative;
+        padding: 0.3rem 0;
+        transition: color 0.25s ease;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 600;
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: $highlight;
+            transition: width 0.25s ease;
+        }
 
         &:hover, &:active {
-            text-decoration-color: $highlight;
-            color: $highlight;
+            color: white;
+            &::after {
+                width: 100%;
+            }
         }
     }
 }
@@ -93,7 +118,7 @@ header {
         overflow: hidden;
         transition: height 0.4s cubic-bezier(0.77, 0.2, 0.05, 1);
         gap: 2rem;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        box-shadow: $shadow-lg;
 
         li {
             opacity: 0;
@@ -101,7 +126,16 @@ header {
         }
 
         a {
-            font-size: 1.5rem;
+            font-size: 1.35rem;
+            color: white;
+
+            &::after {
+                display: none;
+            }
+
+            &:hover, &:active {
+                color: $highlight;
+            }
         }
     }
 
